@@ -28,7 +28,16 @@ export const skills = [
     title: "Web Development",
     description:
       "Developing responsive interfaces and reusable components for modern web applications.",
-    tools: ["React", "Next.js", "Node.js", "TypeScript", "HTML", "CSS", "Tailwind CSS", "React Query"],
+    tools: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "TypeScript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "React Query",
+    ],
   },
   {
     title: "Data Analytics & AI",
@@ -77,7 +86,15 @@ export const projects: Project[] = [
       "A reusable portfolio website template developed collaboratively by a team of 12 student developers.",
     contribution:
       "Created the interactive Services and Skills accordion and collaborated with 11 other students using GitHub feature branches and pull requests.",
-    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Git", "GitHub", "React Query"],
+    tools: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Git",
+      "GitHub",
+      "React Query",
+    ],
     link: "https://github.com/acm-ucr/portfolio-template",
   },
   {
@@ -107,7 +124,13 @@ export const projects: Project[] = [
       "A web-based platform designed to connect computer science students with businesses through paid technical projects, verified portfolios, and professional development opportunities.",
     contribution:
       "Collaborated on platform development and designed the frontend pages and the connecting integration code with the backend services and MongoDB Atlas database.",
-    tools: ["Web Development", "System Design", "Artificial Intelligence", "Software Engineering", "GitHub"],
+    tools: [
+      "Web Development",
+      "System Design",
+      "Artificial Intelligence",
+      "Software Engineering",
+      "GitHub",
+    ],
     link: "https://github.com/mmart570/launchpad",
   },
 ];
