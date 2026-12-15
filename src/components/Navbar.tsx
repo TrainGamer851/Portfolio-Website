@@ -1,52 +1,57 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { Menu } from "lucide-react";
+import ThemePicker from "@/components/ThemePicker";
+import { Menu, X } from "lucide-react";
+import { navigation, profile } from "@/data/portfolio";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const links = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Projects", href: "/projects" },
-    { name: "Contact", href: "/contact" },
-  ];
-
   return (
-    <div className="relative flex items-center justify-between bg-[#252525] p-5 text-white">
-      <Link href="/">
-        <Image
-          src="/navbar_logo.webp"
-          alt="Portfolio logo"
-          width={40}
-          height={40}
-        />
-      </Link>
-
-      <button
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-        aria-expanded={isOpen}
-      >
-        <Menu size={28} />
-      </button>
-
-      {isOpen && (
-        <ul className="absolute top-full right-0 z-10 w-48 rounded-lg bg-[#252525] p-6 text-center text-xl text-white shadow-lg">
-          {links.map(({ name, href }) => (
+    <header className="site-header">
+      <nav className="content-width nav-row" aria-label="Main navigation">
+        <a
+          href="#home"
+          className="nav-brand"
+          onClick={() => setIsOpen(false)}
+          aria-label={`${profile.name} — Home`}
+        >
+          &lt;{profile.initials} /&gt;
+        </a>
+        <ul className="desktop-navigation">
+          {navigation.map(({ name, href }) => (
             <li key={name}>
-              <Link href={href} onClick={() => setIsOpen(false)}>
-                {name}
-              </Link>
+              <a href={href}>{name}</a>
             </li>
           ))}
         </ul>
-      )}
-    </div>
+        <ThemePicker />
+        <button
+          type="button"
+          className="mobile-menu-button"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
+        >
+          {isOpen ? <X size={26} /> : <Menu size={26} />}
+        </button>
+        <ul
+          className="mobile-navigation"
+          id="mobile-navigation"
+          hidden={!isOpen}
+        >
+          {navigation.map(({ name, href }) => (
+            <li key={name}>
+              <a href={href} onClick={() => setIsOpen(false)}>
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
   );
 };
 

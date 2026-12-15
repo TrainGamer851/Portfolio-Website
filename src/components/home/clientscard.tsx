@@ -1,26 +1,47 @@
-import Image from "next/image";
-import { clients } from "../../data/home/clients";
+import { Brain, Code2, Users, BookOpen } from "lucide-react";
 
-const ClientsCard = () => {
-  return (
-    <div className="mx-auto flex min-h-80 w-full max-w-6xl rounded-2xl border border-gray-400 bg-gray-50 text-gray-900">
-      <div className="flex w-2/5 flex-col justify-center border-r border-gray-400 p-16">
-        <p className="text-sm font-bold">Clients</p>
-        <h2 className="mt-2 text-2xl font-bold">
-          Focused to create a thoughtful and unique visual craft for brands
-        </h2>
-      </div>
-      <div className="flex w-3/5 items-center justify-center p-8">
-        <div className="flex w-96 flex-wrap justify-center gap-x-6 gap-y-12">
-          {clients.map(({ name, logo }) => (
-            <div key={name} className="flex w-28 items-center justify-center">
-              <Image src={logo} alt={name} className="h-8 w-auto grayscale" />
-            </div>
-          ))}
-        </div>
+const strengths = [
+  {
+    title: "Analytical thinking",
+    icon: Brain,
+    description:
+      "Combining computer science and applied mathematics to approach complex problems.",
+  },
+  {
+    title: "Collaborative development",
+    icon: Users,
+    description:
+      "Working with student developers and robotics teams to build shared projects.",
+  },
+  {
+    title: "Technical versatility",
+    icon: Code2,
+    description:
+      "Experience across software, web development, data analysis, and robotics.",
+  },
+  {
+    title: "Communication and mentorship",
+    icon: BookOpen,
+    description:
+      "Supporting university students in mathematics and computer science.",
+  },
+];
+
+const ClientsCard = () => (
+  <section className="section-padding dark-section">
+    <div className="content-width">
+      <h2 className="section-title">What I bring</h2>
+      <div className="strength-grid">
+        {strengths.map(({ title, icon: Icon, description }) => (
+          <article className="strength-card" key={title}>
+            <Icon size={28} strokeWidth={1.5} aria-hidden="true" />
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
       </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default ClientsCard;

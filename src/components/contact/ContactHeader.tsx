@@ -1,34 +1,33 @@
-import Link from "next/link";
-import { Link as LinkIcon } from "lucide-react";
-import socials from "@/data/socials/socials";
+import { ArrowUpRight } from "lucide-react";
+import { profile, socials } from "@/data/portfolio";
 
-const ContactHeader = () => {
-  return (
-    <div className="bg-contact-bg text-contact-text min-h-screen px-12 py-24">
-      <h1 className="mb-6 text-7xl font-bold">Contact</h1>
-
-      <p className="mb-7 max-w-4xl text-2xl leading-relaxed font-semibold">
-        I believe that good design can make a real difference in the world — It
-        can help businesses attract new customers, build stronger relationships,
-        and create a more positive brand image.
-      </p>
-
-      <div className="max-w-screen-8xl">
+const ContactHeader = () => (
+  <section id="contact" className="section-padding contact-section">
+    <div className="content-width contact-grid">
+      <div>
+        <h2 className="section-title">Let&apos;s connect.</h2>
+        <p>
+          I am interested in software engineering, data analytics, and
+          opportunities to collaborate on meaningful technical projects.
+        </p>
+        <a href={`mailto:${profile.email}`} className="contact-email">
+          {profile.email}
+        </a>
+      </div>
+      <div className="contact-links">
         {socials.map((social) => (
-          <Link
+          <a
             key={social.name}
             href={social.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 border-b border-neutral-500 py-7 text-xl"
+            target={social.name === "Email" ? undefined : "_blank"}
+            rel="noreferrer"
           >
-            <LinkIcon size={20} strokeWidth={1.5} />
-            <div>{social.name}</div>
-          </Link>
+            {social.name} <ArrowUpRight size={22} />
+          </a>
         ))}
       </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default ContactHeader;

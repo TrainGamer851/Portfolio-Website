@@ -1,76 +1,35 @@
-# Portfolio Website Template
+# Glen Adrian Bautista — Personal Portfolio
 
-![Next.js](https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/typescript-%23407ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![ReactQuery](https://img.shields.io/badge/React_Query-FF4154?style=for-the-badge&logo=react-query&logoColor=white)
-![ShadCN](https://img.shields.io/badge/shadcn/ui-000000?style=for-the-badge&logo=shadcn/ui&logoColor=white)
-<br/>
-![ESLint](https://img.shields.io/badge/ESLint-4B3263?style=for-the-badge&logo=eslint&logoColor=white)
-![Prettier](https://img.shields.io/badge/prettier-1A2C34?style=for-the-badge&logo=prettier&logoColor=F7BA3E)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
-![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white)
+Personal portfolio based on the [ACM UCR portfolio template](https://github.com/acm-ucr/portfolio-template).
 
-## Figma
+## Local development
 
-[Portafolio Template Figma](https://www.figma.com/design/PeScIxh5VkfWz8H9Zx72GS/Orbe---Portfolio-Template--Preview-?node-id=2340-323273&p=f&t=r5ve3UsFCXmFSWh4-0)
-
-## Node.js
-
-Portfolio Website Template runs on Node.js Version 20.10.0 and higher. Please ensure you have Node.js installed via the [official website](https://nodejs.org/en).
-
-## Next.js
-
-This project is built using [Next.js](https://nextjs.org), a React framework. Next.js is automatically installed when you install all dependencies for this project.
-
-## Environment Variables
-
-The following environment variables are required and must be stored in an `.env` file:
-
-```env
-N/A
-```
-
-## Commands
-
-### Dependencies
+Install Node.js and run:
 
 ```bash
-# Install dependencies
-npm i
-
-# Add dependency
-npm i <dependency>
-
-# Remove dependency
-npm un <dependency>
-```
-
-### Running the Website Locally
-
-```bash
-# Open a browser at localhost:3000
+npm ci
 npm run dev
 ```
 
-### Formatting Code via Prettier
+Open http://localhost:3000.
+
+## Edit the content
+
+- `src/data/portfolio.ts`: profile, skills, projects, experience, education, and social links.
+- `src/components/`: section layouts.
+- `src/app/globals.css`: cyber theme palettes, typography, and responsive styles.
+- `src/components/ThemePicker.tsx`: color theme selection and persistence.
+- `src/components/BinaryRain.tsx`: reduced-motion-aware binary background.
+- `src/components/home/profile.png`: portrait from the original Personal-Website.
+
+Add verified repository/demo links to projects as they become available. The site does not currently include a downloadable resume or project photographs.
+
+## Build
 
 ```bash
-# Rewrite code recursively with proper formatting
 npm run format
-
-# Show formatting differences recursively
-npm run check
-```
-
-### Linting Code via Eslint
-
-```bash
 npm run eslint
-```
-
-### Build the Website
-
-```bash
 npm run build
 ```
+
+The static export is generated in `out/`. The existing GitHub Actions workflow publishes from the `main` branch. Test your changes on `dev` and merge into `main` when ready.

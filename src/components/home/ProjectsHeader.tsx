@@ -1,48 +1,59 @@
-type ProjectHeaderProps = {
-  description: string;
-  client: string;
-  role: string;
-  date: string;
-  preview: string;
-};
+import {
+  ArrowUpRight,
+  Code2,
+  Database,
+  LayoutGrid,
+  Bot,
+  Brain,
+} from "lucide-react";
+import { projects } from "@/data/portfolio";
 
-const ProjectsHeader = ({
-  description,
-  client,
-  role,
-  date,
-  preview,
-}: ProjectHeaderProps) => {
+const projectIcons = [Database, Code2, LayoutGrid, Bot, Brain];
+
+const ProjectsHeader = () => {
   return (
-    <div className="bg-charcoal flex h-full w-full flex-col gap-y-8 p-6 md:p-20">
-      <h1 className="font-inter text-cream text-5xl leading-[104px] font-semibold tracking-[-4.5px] md:text-[98px]">
-        Projects
-      </h1>
-      <p className="font-inter text-cream text-[34px] leading-[40px] font-semibold tracking-[-1px]">
-        {description}
-      </p>
-      <div className="text-cream text-[16px] leading-[26px] font-normal tracking-[0px]">
-        <div className="flex justify-between border-b-1 py-4">
-          <p>Client:</p>
-          <p>{client}</p>
+    <section id="projects" className="section-padding cream-section">
+      <div className="content-width">
+        <div className="section-heading">
+          <h2 className="section-title">Featured projects</h2>
+          <p>Software development, data analysis, robotics, and design.</p>
         </div>
-
-        <div className="flex justify-between border-b-1 py-4">
-          <p>Role:</p>
-          <p>{role}</p>
-        </div>
-
-        <div className="flex justify-between border-b-1 py-4">
-          <p>Date:</p>
-          <p>{date}</p>
-        </div>
-
-        <div className="flex justify-between border-b-1 py-4">
-          <p>Preview:</p>
-          <p>{preview}</p>
+        <div className="project-grid">
+          {projects.map((project, index) => {
+            const Icon = projectIcons[index] ?? Code2;
+            return (
+              <article className="project-card" key={project.title}>
+                <div className="project-card-header">
+                  <Icon size={30} strokeWidth={1.5} aria-hidden="true" />
+                  <span>{project.category}</span>
+                </div>
+                <div className="project-content">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <h4>My contribution</h4>
+                  <p>{project.contribution}</p>
+                  <ul className="tag-list" aria-label="Technologies">
+                    {project.tools.map((tool) => (
+                      <li key={tool}>{tool}</li>
+                    ))}
+                  </ul>
+                  {project.link && (
+                    <a
+                      className="project-link"
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View repository <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

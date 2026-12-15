@@ -1,20 +1,3 @@
-const socials = [
-  {
-    name: "Dribbble",
-    link: "https://www.google.com",
-  },
-  {
-    name: "Behance",
-    link: "https://www.google.com",
-  },
-  {
-    name: "Behance",
-    link: "https://www.google.com",
-  },
-  {
-    name: "Instagram",
-    link: "https://www.google.com",
-  },
-];
+import { socials } from "@/data/portfolio";
 
-export default socials;
+export default socials.map(({ name, href }) => ({ name, link: href }));

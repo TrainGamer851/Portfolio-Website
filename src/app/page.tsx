@@ -1,25 +1,21 @@
-import ContactHeader from "@/components/contact/ContactHeader";
+import Introduction from "@/components/home/Introduction";
 import AboutUs from "@/components/about/AboutUs";
-import ClientsCard from "@/components/home/clientscard";
 import ProjectsHeader from "@/components/home/ProjectsHeader";
+import ServicesAndSkills from "@/components/home/servicesandskills";
+import Experience from "@/components/home/Experience";
+import ClientsCard from "@/components/home/clientscard";
+import ContactHeader from "@/components/contact/ContactHeader";
 
-const exampleProject = {
-  description: "Explore some of my recent projects",
-  client: "Nayzak",
-  role: "Frontend Developer",
-  date: "Nov 2026",
-  preview: "https://example.com",
-};
-
-const Home = () => {
-  return (
-    <div>
-      <ProjectsHeader {...exampleProject} />
-      <ContactHeader />
-      <AboutUs />
-      <ClientsCard />
-    </div>
-  );
-};
+const Home = () => (
+  <main id="main-content">
+    <Introduction />
+    <AboutUs />
+    <ProjectsHeader />
+    <ServicesAndSkills />
+    <Experience />
+    <ClientsCard />
+    <ContactHeader />
+  </main>
+);
 
 export default Home;
