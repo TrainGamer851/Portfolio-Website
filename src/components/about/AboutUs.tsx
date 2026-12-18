@@ -12,7 +12,7 @@ const AboutUs = () => {
               I am an undergraduate at the University of California, Riverside,
               pursuing degrees in Computer Science and Applied Mathematics. My
               interests include software engineering, data analytics, artificial
-              intelligence, and robotics.
+              intelligence, web development, and robotics.
             </p>
             <p>
               As a web developer at ACM UCR, I collaborate with fellow students
