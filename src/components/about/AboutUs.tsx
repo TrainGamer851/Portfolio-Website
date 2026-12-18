@@ -20,8 +20,8 @@ const AboutUs = () => {
               developers to build responsive web applications using modern
               frameworks. I also serve as an Undergraduate Learning Assistant
               and Mathematics Lab Leader, helping students strengthen their
-              programming, analytical reasoning, and mathematical problem-solving
-              skills.
+              programming, analytical reasoning, and mathematical
+              problem-solving skills.
             </p>
             <p>
               I am passionate about applying computational methods and
