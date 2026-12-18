@@ -9,21 +9,24 @@ const AboutUs = () => {
           <h2 className="section-title">Where computing meets mathematics.</h2>
           <div className="prose">
             <p>
-              I am an undergraduate at the University of California, Riverside,
-              pursuing degrees in Computer Science and Applied Mathematics. My
-              interests include software engineering, data analytics, artificial
-              intelligence, web development, and robotics.
+              I am an undergraduate student at the University of California,
+              Riverside, pursuing bachelor's degrees in Computer Science and
+              General Applied Mathematics. My technical interests include
+              software engineering, artificial intelligence, data science,
+              full-stack web development, and robotics.
             </p>
             <p>
-              As a web developer at ACM UCR, I collaborate with fellow students
-              to build responsive, interactive web applications. I also serve as
-              an Undergraduate Learning Assistant and Mathematics Lab Leader,
-              supporting students in programming and mathematical
-              problem-solving.
+              As a Web Developer at ACM@UCR, I collaborate with student
+              developers to build responsive web applications using modern
+              frameworks. I also serve as an Undergraduate Learning Assistant
+              and Mathematics Lab Leader, helping students strengthen their
+              programming, analytical reasoning, and mathematical problem-solving
+              skills.
             </p>
             <p>
-              I enjoy developing practical technical solutions and making
-              computer science and mathematics more approachable.
+              I am passionate about applying computational methods and
+              mathematical principles to solve real-world problems, develop
+              reliable software, and create meaningful technological solutions.
             </p>
           </div>
         </div>
